@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiSaaS - Live Fleet Asset Tracker</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f4f6f9; font-family: 'Inter', system-ui, sans-serif; }
+        .tracker-panel { border: none; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.04); }
+        .node-circle { width: 32px; height: 32px; border-radius: 50%; background: #e9ecef; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; z-index: 2; position: relative; }
+        .timeline-track { position: relative; }
+        .timeline-track::before { content: ''; position: absolute; top: 0; bottom: 0; left: 16px; width: 2px; background: #dee2e6; z-index: 1; }
+        .fs-7 { font-size: 0.75rem; }
+    </style>
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: header-navbar(activePage='tracker')}"></div>
+
+<main class="container py-5 min-vh-100" th:object="${vehicle}">
+
+    <!-- Title Configuration Area Header Frame -->
+    <div class="row align-items-center mb-4 g-3">
+        <div class="col-12 col-sm-6">
+            <span class="text-uppercase tracking-wider small fw-bold text-primary"><i class="bi bi-broadcast text-danger pulse me-1"></i> Live Network Satellite Feed</span>
+            <h1 class="text-dark fw-bold h2 mb-1">Asset Telemetry Tracker</h1>
+        </div>
+        <div class="col-12 col-sm-6 text-sm-end">
+            <a th:href="@{/vehicles}" class="btn btn-white border bg-white shadow-sm fw-semibold btn-sm px-3">
+                <i class="bi bi-arrow-left me-1"></i> Exit Workspace Fleet
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Workspace Split Panel Layout -->
+    <div class="row g-4">
+
+        <!-- Left Column: Core Identity Profile & Status Parameters -->
+        <div class="col-12 col-lg-5">
+            <div class="card tracker-panel bg-white p-4 mb-4">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                    <div>
+                        <span class="text-muted fs-7 d-block">Asset Identifier</span>
+                        <h2 class="h3 fw-bold font-monospace text-dark mb-0" th:text="${vehicle != null ? vehicle.plateNumber : 'TRK-98234-X'}">TRK-98234-X</h2>
+                    </div>
+                    <!-- Status Colorization Matrix Badge Line -->
+                    <span class="badge px-3 py-2 rounded-pill fw-bold shadow-sm"
+                          th:classappend="${vehicle != null && #strings.toString(vehicle.vehicleStatus) == 'AVAILABLE' ? 'bg-success text-white' : 'bg-info text-dark'}">
+                        <i class="bi bi-record-fill me-1 small"></i>
+                        <span th:text="${vehicle != null ? vehicle.vehicleStatus : 'IN_TRANSIT'}">IN_TRANSIT</span>
+                    </span>
+                </div>
+
+                <!-- Parameters Specification Fields Grid -->
+                <div class="row g-3 mb-2">
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3 text-center">
+                            <i class="bi bi-speedometer2 text-muted fs-3 mb-1 d-block"></i>
+                            <span class="text-muted d-block small mb-1">Load Limit</span>
+                            <span class="fw-bold text-dark fs-5" th:text="${vehicle != null ? vehicle.capacityKg : '12,500'}">12,500</span> <span class="text-muted small">kg</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3 text-center">
+                            <i class="bi bi-fuel-pump text-muted fs-3 mb-1 d-block"></i>
+                            <span class="text-muted d-block small mb-1">Fuel Reserve</span>
+                            <span class="fw-bold text-dark fs-5">74%</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3 text-center">
+                            <i class="bi bi-thermometer-half text-muted fs-3 mb-1 d-block"></i>
+                            <span class="text-muted d-block small mb-1">Engine Temp</span>
+                            <span class="fw-bold text-success fs-5">88°C</span>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="bg-light rounded p-3 text-center">
+                            <i class="bi bi-shield-check text-muted fs-3 mb-1 d-block"></i>
+                            <span class="text-muted d-block small mb-1">Tire Pressure</span>
+                            <span class="fw-bold text-dark fs-5">Optimal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Dossier Access Card Panel -->
+            <div class="card tracker-panel bg-dark text-white p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-person-badge text-warning me-2"></i>Operator Assignment</h5>
+                <p class="text-white-50 small mb-4">Personnel currently assigned to this vehicle asset log.</p>
+                <div class="d-flex align-items-center gap-3 bg-white bg-opacity-10 p-3 rounded-3">
+                    <div class="fs-2 text-warning"><i class="bi bi-person-circle"></i></div>
+                    <div>
+                        <h6 class="mb-0 fw-bold text-white">Marcus Vance</h6>
+                        <small class="text-white-50 font-monospace">Lic: #LN-48923-M</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Simulated Node Tracking Route Pipeline Tracking Line -->
+        <div class="col-12 col-lg-7">
+            <div class="card tracker-panel bg-white p-4 h-100">
+                <h4 class="mb-1 fw-bold text-dark h5">Active Route Node Progress</h4>
+                <p class="text-muted small mb-4">Waypoint updates processed through checkout sensors.</p>
+
+                <!-- Simulated Pipeline Tracking Step Timeline Block -->
+                <div class="timeline-track p-2">
+
+                    <!-- Node 1 -->
+                    <div class="d-flex gap-3 mb-4 position-relative">
+                        <div class="node-circle bg-success text-white shadow-sm"><i class="bi bi-check-lg"></i></div>
+                        <div>
+                            <span class="badge bg-success-subtle text-success fs-7 mb-1">Processed Departure Node</span>
+                            <h5 class="h6 fw-bold text-dark mb-1">Logistics Central Hub — Aarhus</h5>
+                            <small class="text-muted d-block font-monospace"><i class="bi bi-clock me-1"></i>04 Jul 2026 - 06:12</small>
+                        </div>
+                    </div>
+
+                    <!-- Node 2 -->
+                    <div class="d-flex gap-3 mb-4 position-relative">
+                        <div class="node-circle bg-primary text-white shadow"><i class="bi bi-truck text-white"></i></div>
+                        <div>
+                            <span class="badge bg-primary text-white fs-7 mb-1">Current Active Sector</span>
+                            <h5 class="h6 fw-bold text-primary mb-1">En-route Checkpoint Crossing Alpha</h5>
+                            <p class="text-muted small mb-1">Telemetry suggests steady velocity vectors heading south along Highway E45 corridor.</p>
+                            <small class="text-muted d-block font-monospace"><i class="bi bi-clock me-1"></i>05 Jul 2026 - 10:45</small>
+                        </div>
+                    </div>
+
+                    <!-- Node 3 -->
+                    <div class="d-flex gap-3 position-relative">
+                        <div class="node-circle border border-2 text-muted"><i class="bi bi-geo-alt small"></i></div>
+                        <div>
+                            <span class="badge bg-light text-secondary border fs-7 mb-1">Projected Destination Terminal</span>
+                            <h5 class="h6 fw-bold text-muted mb-1" th:text="${vehicle != null ? 'Target Axis Station' : 'Copenhagen Distribution Port'}">Copenhagen Distribution Port</h5>
+                            <small class="text-muted-50 small d-block">Estimated Arrival: 4.5 hours remaining</small>
+                        </div>
+                    </div>
+
+                </div> <!-- End Timeline Track -->
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

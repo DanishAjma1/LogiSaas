@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogiSaaS - Driver Profile Dossier</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+        .profile-card {
+            background: #ffffff;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+        .profile-header {
+            background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+            padding: 2.5rem 2rem;
+            color: white;
+        }
+        .avatar-placeholder {
+            width: 72px;
+            height: 72px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 2rem;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+        .info-row {
+            padding: 1rem 0;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        .info-row:last-child {
+            border-bottom: none;
+        }
+        .label-text {
+            font-weight: 600;
+            color: #6c757d;
+        }
+        .value-text {
+            color: #212529;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: header-navbar(activePage='drivers')}"></div>
+
+<main class="container min-vh-100 d-flex justify-content-center align-items-center py-5">
+
+    <div class="profile-card w-100 mx-auto" style="max-width: 600px;" th:object="${driver}">
+
+        <!-- Header Profile Banner Section -->
+        <div class="profile-header d-flex align-items-center gap-3">
+            <div class="avatar-placeholder shadow-sm">
+                <i class="bi bi-person-badge"></i>
+            </div>
+            <div>
+                <span class="text-uppercase tracking-wider small text-white-50 fw-bold">Personnel File</span>
+                <h2 class="h4 fw-bold mb-0 text-white text-capitalize" th:text="*{driverName}">John Doe</h2>
+            </div>
+        </div>
+
+        <!-- Credentials & Details Area -->
+        <div class="p-4 p-md-5">
+
+            <!-- Driver Name Row -->
+            <div class="info-row row align-items-center">
+                <div class="col-12 col-sm-4 label-text mb-1 mb-sm-0">
+                    <i class="bi bi-person me-2 text-muted"></i>Full Name
+                </div>
+                <div class="col-12 col-sm-8 value-text text-capitalize" th:text="*{driverName}">
+                    John Doe
+                </div>
+            </div>
+
+            <!-- License Number Row -->
+            <div class="info-row row align-items-center">
+                <div class="col-12 col-sm-4 label-text mb-1 mb-sm-0">
+                    <i class="bi bi-card-text me-2 text-muted"></i>License Number
+                </div>
+                <div class="col-12 col-sm-8 value-text font-monospace text-primary fw-semibold" th:text="*{licenseNumber}">
+                    LN-89234-X
+                </div>
+            </div>
+
+            <!-- Duty Status Row -->
+            <div class="info-row row align-items-center">
+                <div class="col-12 col-sm-4 label-text mb-1 mb-sm-0">
+                    <i class="bi bi-activity me-2 text-muted"></i>Duty Status
+                </div>
+                <div class="col-12 col-sm-8 value-text">
+                    <!-- Dynamic class appending for clean visual color context mapping -->
+                    <span th:text="*{driverStatus}"
+                          th:classappend="${#strings.toString(driver.driverStatus) == 'ACTIVE'} ? 'bg-success text-white' : (${#strings.toString(driver.driverStatus) == 'PENDING'} ? 'bg-warning text-dark' : 'bg-secondary text-white')"
+                          class="badge fw-bold px-3 py-2 rounded-pill shadow-sm">
+                        PENDING
+                    </span>
+                </div>
+            </div>
+
+            <!-- Action Controls Pipeline Layout -->
+            <div class="row pt-4 mt-2 g-2">
+                <div class="col-12 col-sm-6 order-1 order-sm-2">
+                    <a th:href="@{/vehicles/manage-driver/{id}(id=*{id})}" class="btn btn-primary w-100 py-2 fw-semibold shadow-sm">
+                        <i class="bi bi-sliders me-1"></i> Manage Schedule
+                    </a>
+                </div>
+                <div class="col-12 col-sm-6 order-2 order-sm-1">
+                    <a th:href="@{/drivers}" class="btn btn-light border text-secondary w-100 py-2 fw-semibold">
+                        <i class="bi bi-chevron-left me-1"></i> Fleet Drivers Overview
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

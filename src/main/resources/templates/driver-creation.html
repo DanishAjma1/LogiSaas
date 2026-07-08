@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>LogiX SaaS - Create Driver</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">Create New Driver</h3>
+                </div>
+                <div class="card-body p-4">
+
+                    <form th:action="@{/drivers/create-driver}" th:object="${driverRequestDTO}" method="post">
+
+                        <div class="mb-3">
+                            <label for="driverName" class="form-label fw-bold">Driver  Name</label>
+                            <input type="text"
+                                   id="driverName"
+                                   th:field="*{driverName}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('driverName')} ? 'is-invalid'"
+                                   placeholder="Joe Laime" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('driverName')}" th:errors="*{driverName}"></div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="licenceNumber" class="form-label fw-bold">License Number</label>
+                            <input type="number"
+                                   id="licenceNumber"
+                                   th:field="*{licenceNumber}"
+                                   class="form-control"
+                                   th:classappend="${#fields.hasErrors('licenceNumber')} ? 'is-invalid'"
+                                   placeholder="e.g., 324098298-5392" />
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('licenceNumber')}" th:errors="*{licenceNumber}"></div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Submit Driver</button>
+                            <a th:href="@{/drivers}" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

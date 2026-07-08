@@ -1,0 +1,24 @@
+<div th:fragment="driverList(drivers)">
+    <h1 class="justify-content-center text-center mb-10">All Drivers</h1>
+    <table class="table">
+        <thead class="thead">
+        <th scope="col">Driver Id</th>
+        <th scope="col">Driver Name</th>
+        <th scope="col">Licence Number</th>
+        <th scope="col">Driver_Status</th>
+        <th scope="col">Actions</th>
+        </thead>
+        <tbody>
+        <tr th:each="driver: ${drivers}">
+            <td th:text="${driver.id}"/>
+            <td th:text="${driver.driverName}">Room Number</td>
+            <td th:text="${driver.licenseNumber}">Room Number</td>
+            <td th:text="${driver.driverStatus}">Room Number</td>
+            <td>
+                <a th:href="@{/drivers/driver-details/{id}(id=${driver.id})}" class="btn btn-secondary btn-sm">View Driver Details</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div th:fragment="header-navbar">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center fw-bold text-primary" th:href="@{/dashboard}">
+                <span class="text-white me-1">Logi</span>SaaS
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-3">
+
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/dashboard}" th:classappend="${activePage == 'dashboard'} ? 'active' : ''">
+                            Dashboard
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" th:classappend="${activePage == 'shipments'} ? 'active' : ''" href="#" id="shipmentsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Shipments
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="shipmentsDropdown">
+                            <li><a class="dropdown-item" th:href="@{/shipments}">All Shipments</a></li>
+                            <li><a class="dropdown-item" th:href="@{/shipments/create}">Create Shipment</a></li>
+                            <li><a class="dropdown-item" th:href="@{/shipments/tracking}">Live Tracking</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" th:classappend="${activePage == 'vehicles'} ? 'active' : ''" href="#" id="vehiclesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Vehicles
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="vehiclesDropdown">
+                            <li><a class="dropdown-item" th:href="@{/vehicles}">Fleet Overview</a></li>
+                            <li><a class="dropdown-item" th:href="@{/vehicles/create}">Add Vehicle</a></li>
+                            <li><a class="dropdown-item" th:href="@{/vehicles/maintenance}">Maintenance Logs</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" th:classappend="${activePage == 'drivers'} ? 'active' : ''" href="#" id="driversDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Drivers
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="driversDropdown">
+                            <li><a class="dropdown-item" th:href="@{/drivers}">Driver Registry</a></li>
+                            <li><a class="dropdown-item" th:href="@{/drivers/manage-driver}">Duty Assignments</a></li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="d-flex align-items-center">
+                    <ul class="navbar-nav mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle btn btn-outline-secondary text-white px-3 alignment-adjust" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span th:text="${#authentication.name != null} ? ${#authentication.name} : 'Admin User'">Operator</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><a class="dropdown-item" th:href="@{/settings/profile}">Profile Settings</a></li>
+                                <li><a class="dropdown-item" th:href="@{/settings/billing}">SaaS Plan & Billing</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form th:action="@{/logout}" method="post" class="m-0">
+                                        <button type="submit" class="dropdown-item text-danger w-100 text-start">Sign Out</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>SaaS Onboarding - Register Your Company</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background: #f4f6f9; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .form-container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 450px; }
+        h2 { margin-top: 0; color: #333; }
+        .form-group { margin-bottom: 16px; }
+        label { display: block; margin-bottom: 6px; font-weight: 600; color: #555; }
+        input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 14px; }
+        .error-message { color: #dc3545; font-size: 13px; margin-top: 4px; }
+        .global-error { background: #f8d7da; color: #721c24; padding: 12px; border-radius: 4px; margin-bottom: 16px; font-size: 14px; }
+        button { width: 100%; padding: 12px; background: #007bff; border: none; color: white; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .footer-text { text-align: center; margin-top: 16px; font-size: 14px; color: #666; }
+        .footer-text a { color: #007bff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Create Your Workspace</h2>
+
+    <!-- Show Global Business Logic Validation Failures (e.g., Tenant Slug or Email already taken) -->
+    <div class="global-error" th:if="${globalError}" th:text="${globalError}"></div>
+
+    <form th:action="@{/register}" th:object="${registrationDTO}" method="post">
+
+        <div class="form-group">
+            <label for="companyName">Company Name</label>
+            <input type="text" id="companyName" th:field="*{companyName}" placeholder="e.g., Nexus Logistics Ltd" />
+            <div class="error-message" th:if="${#fields.hasErrors('companyName')}" th:errors="*{companyName}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="tenantId">Workspace URL Handle (Tenant ID)</label>
+            <input type="text" id="tenantId" th:field="*{tenantId}" placeholder="e.g., nexus-logistics" />
+            <div class="error-message" th:if="${#fields.hasErrors('tenantId')}" th:errors="*{tenantId}"></div>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+        <h3 style="margin-top: 0; color: #555; font-size: 16px;">Admin Account Setup</h3>
+
+        <div class="form-group">
+            <label for="adminEmail">Email Address</label>
+            <input type="email" id="adminEmail" th:field="*{adminEmail}" placeholder="name@company.com" />
+            <div class="error-message" th:if="${#fields.hasErrors('adminEmail')}" th:errors="*{adminEmail}"></div>
+        </div>
+
+        <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" th:field="*{adminPassword}" placeholder="At least 8 characters" />
+            <div class="error-message" th:if="${#fields.hasErrors('adminPassword')}" th:errors="*{adminPassword}"></div>
+        </div>
+
+        <button type="submit">Register Workspace</button>
+    </form>
+
+    <p class="footer-text">
+        Already have a company space? <a href="/login">Log In</a>
+    </p>
+</div>
+
+</body>
+</html>

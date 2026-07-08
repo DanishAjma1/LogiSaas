@@ -1,0 +1,30 @@
+<div th:fragment="shipmentList(shipments)">
+    <h1 class="justify-content-center text-center mb-10">All shipments</h1>
+    <table class="table">
+        <thead class="thead">
+        <th scope="col">Shipment Id</th>
+        <th scope="col">Tracking_Number</th>
+        <th scope="col">Destination_City</th>
+        <th scope="col">Current_City</th>
+        <th scope="col">Load_KG</th>
+        <th scope="col">Shipment_Date</th>
+        <th scope="col">Shipment_Status</th>
+        <th scope="col">Actions</th>
+        </thead>
+        <tbody>
+        <tr th:each="shipment: ${shipments}">
+            <td th:text="${shipment.id}"/>
+            <td th:text="${shipment.trackingNumber}">Room Number</td>
+            <td th:text="${shipment.destinationCity}">Room Number</td>
+            <td th:text="${shipment.currentCity}">Room Number</td>
+            <td th:text="${shipment.loadKg}">Room Number</td>
+            <td th:text="${shipment.shipmentDate}">Room Number</td>
+            <td th:text="${shipment.shipmentStatus}">Room Number</td>
+            <td>
+                <a th:href="@{/shipments/shipment-details/{id}(id=${shipment.id})}" class="btn btn-secondary btn-sm">View Shipment Details</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+</div>

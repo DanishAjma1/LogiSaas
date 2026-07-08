@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipment Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div th:replace="~{fragments/navbar :: header-navbar}"></div>
+
+<main class="container py-5 min-vh-100">
+    <div class="card shadow-sm border-0 p-4 mb-4">
+        <h2 class="text-primary mb-2 text-center">Shipment Vehicle Management</h2>
+        <hr class="text-muted mb-4">
+
+        <div class="row g-4 mb-4">
+
+            <div class="col-10 col-md-6" th:object="${shipment}">
+                <div class="card h-100 border-1 p-3 shadow-2sm">
+                    <div class="card-body">
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold text-secondary">Shipment ID:</div>
+                            <div class="col-7 text-dark" th:text="|#*{id}|">#1024</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold text-secondary">Tracking Number:</div>
+                            <div class="col-7 text-dark font-monospace" th:text="*{trackingNumber}">TRK-98234-X</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold text-secondary">Destination City:</div>
+                            <div class="col-7 text-dark" th:text="*{destinationCity}">Copenhagen</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold text-secondary">Vehicle Status:</div>
+                            <div class="col-7 text-dark">
+                                <span th:if="*{vehicle != null}" th:text="|Vehicle number: *{vehicle.getPlateNumber()} Assigned|">Assigned</span>
+                                <span th:unless="*{vehicle != null}" class="text-muted">Not Alloted</span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold text-secondary">Current Location:</div>
+                            <div class="col-7 text-dark" th:text="*{currentCity}">Aarhus</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold text-secondary">Cargo Weight:</div>
+                            <div class="col-7 text-dark"><span th:text="*{loadKg}">1200</span> kg</div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-5 fw-bold text-secondary">Shipment Date:</div>
+                            <div class="col-7 text-dark" th:text="*{shipmentDate}">2026-06-25</div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-5 fw-bold text-secondary">Status:</div>
+                            <div class="col-7">
+                                <span class="badge bg-info text-dark fw-semibold px-2 py-1.5" th:text="*{shipmentStatus}">IN_TRANSIT</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-10 col-md-6">
+                <div class="card h-100 border-1 p-3 shadow-2sm overflow-auto">
+                    <div class="card-body">
+                        <div th:insert="~{fragments/vehicles :: vehicleList(vehicles=${vehicles})}"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-8">
+
+                <div th:if="${shipment.vehicle == null || shipment.loadKg > shipment.vehicle.capacityKg}" class="card border-danger mt-3">
+                    <div class="card-header bg-danger text-white fw-bold">Capacity Mismatch Alert</div>
+                    <div class="card-body p-4">
+                        <form th:action="@{/shipments/assign-vehicle}" th:object="${shipmentRequestIdDTO}" method="post">
+
+                            <div class="mb-3">
+                                <label for="shipmentId" class="form-label fw-bold">Shipment Target ID</label>
+                                <input type="number"
+                                       id="shipmentId"
+                                       th:field="*{shipmentId}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('shipmentId')} ? 'is-invalid'"
+                                       placeholder="e.g., 1024" />
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('shipmentId')}" th:errors="*{shipmentId}"></div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="vehicleId" class="form-label fw-bold">New Vehicle Selection ID</label>
+                                <input type="number"
+                                       id="vehicleId"
+                                       th:field="*{vehicleId}"
+                                       class="form-control"
+                                       th:classappend="${#fields.hasErrors('vehicleId')} ? 'is-invalid'"
+                                       placeholder="e.g., 54" />
+                                <div class="invalid-feedback" th:if="${#fields.hasErrors('vehicleId')}" th:errors="*{vehicleId}"></div>
+                            </div>
+
+                            <div class="row g-2 mt-4">
+                                <div class="col-sm-6">
+                                    <button type="submit" class="btn btn-primary w-100">Update Shipment Allocation</button>
+                                </div>
+                                <div class="col-sm-6">
+                                    <a th:href="@{/shipments/shipment-details/{id}(id=${shipment.id})}" class="btn btn-outline-secondary w-100">Cancel</a>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div th:if="${shipment.vehicle != null && shipment.loadKg <= shipment.vehicle.capacityKg}" class="alert alert-success text-center border-0 shadow-2sm p-4 mt-3" role="alert">
+                    <h4 class="alert-heading fw-bold">✓ Load Status Cleared</h4>
+                    <p class="mb-0 text-muted">Success! The active shipment allocation metrics fit correctly inside the vehicle's safe capacity thresholds.</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

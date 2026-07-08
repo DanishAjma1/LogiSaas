@@ -1,0 +1,27 @@
+<div th:fragment="vehicleList(vehicles)" class="card-body d-flex flex-column p-5">
+  <h2 class="card-title text-primary mb-4 d-flex justify-content-centner text-center">Vehicle List</h2>
+  <hr class="text-muted mb-4">
+
+  <div class="d-flex flex-column">
+    <table class="table">
+      <thead class="thead">
+      <th scope="col">Vehicle Id</th>
+      <th scope="col">Plate_Number</th>
+      <th scope="col">Weight_Capacity</th>
+      <th scope="col">Status</th>
+      <th scope="col">Actions</th>
+      </thead>
+      <tbody>
+      <tr th:each="vehicle: ${vehicles}">
+        <td th:text="${vehicle.id}"/>
+        <td th:text="${vehicle.plateNumber}">Plate Number</td>
+        <td th:text="${vehicle.capacityKg}">Capacity</td>
+        <td th:text="${vehicle.vehicleStatus}">Not Mentioned</td>
+        <td>
+          <a th:href="@{/vehicles/vehicle-details/{id}(id=${vehicle.id})}" class="btn btn-secondary btn-sm">Vehicle Details</a>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
