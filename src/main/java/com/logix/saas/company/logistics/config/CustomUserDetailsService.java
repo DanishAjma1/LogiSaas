@@ -21,6 +21,6 @@ public class CustomUserDetailsService implements UserDetailsService {
         if(user == null){
             throw new UsernameNotFoundException("The username or email is not found..");
         }
-        return new CustomUserDetails(user);
+        return new CustomPrinciple(user);
     }
 }

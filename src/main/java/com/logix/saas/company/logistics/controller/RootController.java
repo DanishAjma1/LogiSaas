@@ -17,6 +17,11 @@ public class RootController {
         this.vehicleService = vehicleService;
     }
 
+    @GetMapping
+    public String rootPage(){
+        return "index";
+    }
+
     @GetMapping("/dashboard")
     public String showDashboard(Model model) {
         model.addAttribute("totalShipmentsCount", 2);

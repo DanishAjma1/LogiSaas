@@ -1,5 +1,5 @@
 INSERT INTO companies (id,company_name) VALUES('gujrat-fans','Gujrat fans'),('danish-traders','Danish Traders');
-Insert INTO users(email,password,role,tenant_id) VALUES ('joe@example.com','$2a$10$q2zlhfmF/Y1di/kI7Nt2Hu5rGTiZ.FF5AXCaoxCyxTMOWHrwFvNhW','ROLE_ADMIN','gujrat-fans');
+Insert INTO users(email,password,role,tenant_id) VALUES ('joe@example.com','$2a$10$q2zlhfmF/Y1di/kI7Nt2Hu5rGTiZ.FF5AXCaoxCyxTMOWHrwFvNhW','ROLE_ADMIN','gujrat-fans'),('danishajmalbutt@gmail.com',null,'ROLE_USER','gujrat-fans');
 -- Insert Mock Drivers
 INSERT INTO drivers (driver_name, license_number, driver_status) VALUES
 ('John Doe', 'DL-98234-X', 'AVAILABLE'),

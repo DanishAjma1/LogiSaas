@@ -20,13 +20,13 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/")
-public class RegisterationController {
+@RequestMapping
+public class RegistrationController {
     public final OnboardingService onboardingService;
     public final CustomUserDetailsService customUserDetailsService;
     public final SecurityContextRepository securityContextRepository = new HttpSessionSecurityContextRepository();
 
-    public RegisterationController(OnboardingService onboardingService, CustomUserDetailsService customUserDetailsService) {
+    public RegistrationController(OnboardingService onboardingService, CustomUserDetailsService customUserDetailsService) {
         this.onboardingService = onboardingService;
         this.customUserDetailsService = customUserDetailsService;
     }

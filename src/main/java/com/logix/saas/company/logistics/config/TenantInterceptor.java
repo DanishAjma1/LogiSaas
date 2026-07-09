@@ -17,11 +17,13 @@ public class TenantInterceptor implements HandlerInterceptor {
     @Override
     public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-        if(authentication!=null && authentication.isAuthenticated() && !"anonymousUser".equals(authentication.getPrincipal()))
+        if(authentication!=null && authentication.isAuthenticated() &&
+//                !"anonymousUser".equals(authentication.getPrincipal())
+                authentication.getPrincipal() instanceof CustomPrinciple principle
+        )
         {
-            var userDetails = (com.logix.saas.company.logistics.config.CustomUserDetails) authentication.getPrincipal();
-            System.out.println("userDetails tenant_id: "+ userDetails.getTenantId());
-            TenantContext.setTenantId(userDetails.getTenantId());
+            System.out.println("userDetails tenant_id: "+ principle.getTenantId());
+            TenantContext.setTenantId(principle.getTenantId());
         }
         return true;
     }

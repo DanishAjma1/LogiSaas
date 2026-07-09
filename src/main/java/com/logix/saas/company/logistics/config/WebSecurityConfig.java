@@ -15,9 +15,16 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 @EnableWebSecurity
 public class WebSecurityConfig {
+
+    private final CustomOAuth2DetailsService customOAuth2DetailsService;
+
+    public WebSecurityConfig(CustomOAuth2DetailsService customOAuth2DetailsService) {
+        this.customOAuth2DetailsService = customOAuth2DetailsService;
+    }
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http){
-        http.authorizeHttpRequests((requests)-> requests.requestMatchers("/register", "/login/**", "/css/**", "/js/**").permitAll()
+        http.authorizeHttpRequests((requests)-> requests.requestMatchers("/register", "/login/**","/", "/css/**", "/js/**").permitAll()
                 .requestMatchers("/vehicles/**","/shipments/**").hasAnyRole("ADMIN","USER")
                 .requestMatchers("/admin/**").hasRole("ADMIN").anyRequest().authenticated())
        .formLogin(form -> form
@@ -29,8 +36,9 @@ public class WebSecurityConfig {
                .failureUrl("/login?error=true")
                 .permitAll()
         )
-                .oauth2Login(oauth2 -> oauth2
+                .oauth2Login(oauth2 -> oauth2.userInfoEndpoint(userInfo->userInfo.userService(customOAuth2DetailsService))
                         .defaultSuccessUrl("/dashboard", true)
+                        .failureUrl("/login?error=true")
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
